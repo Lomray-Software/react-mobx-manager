@@ -4,6 +4,7 @@ import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import packedArchive from './helpers/packed-archive.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const temporary = mkdtempSync(path.join(tmpdir(), 'react-mobx-manager-package-'));
@@ -37,7 +38,7 @@ try {
    * Match release preparation without changing the checkout manifest or running Husky.
    */
   run([npmCli, 'pkg', 'delete', 'scripts.prepare'], lib);
-  const [pack] = JSON.parse(
+  const pack = packedArchive(
     run([npmCli, 'pack', '--ignore-scripts', '--json', '--pack-destination', temporary], lib, true),
   );
   const files = new Set(pack.files.map(({ path: filename }) => filename));
