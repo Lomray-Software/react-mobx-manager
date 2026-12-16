@@ -15,7 +15,8 @@ const packedArchive = (output) => {
     entries.length !== 1 ||
     typeof entries[0]?.filename !== 'string' ||
     entries[0].filename === '' ||
-    !Array.isArray(entries[0].files)
+    !Array.isArray(entries[0].files) ||
+    !entries[0].files.every((file) => typeof file?.path === 'string')
   ) {
     throw new Error(`Expected one packed archive from npm pack --json, got: ${output}`);
   }
